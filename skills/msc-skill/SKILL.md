@@ -2,7 +2,7 @@
 name: msc-skill
 description: "Generate or edit AI images, videos, avatars, speech, music, audio, or 3D assets with Media Studio's msc CLI. Use for new media requests, or to set up, sign in to, or upgrade msc or this Skill. Honors any provider the user names."
 metadata:
-  version: 0.1.9
+  version: 0.1.10
   channel: stable
 ---
 
