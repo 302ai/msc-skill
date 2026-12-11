@@ -99,6 +99,6 @@ If stdout is empty and exit is 1, read stderr. For `fetch failed`, check proxy, 
 
 ## Runtime Skills and sessions
 
-- Discover runtime Skills with `msc skills --plaza --json`. Activate one by starting the prompt with `/<name>` or `%%/<name>%%`. The reference must be at the very start.
+- Discover runtime Skills with `msc skills --plaza --json`. Install with `msc skills add <slug> --json` (the package URL stays server-side). Activate one by starting the prompt with `/<name>` or `%%/<name>%%`; the prompt carries only the command, never a package URL. The reference must be at the very start.
 - Sessions: `msc sessions --json`, `msc sessions use <id> --json`, `msc sessions artifacts <id> --json`. Each item's `status` has `chat`, `task` and `question`; all `true` means nothing is running or waiting, and `question: false` means a pending questionnaire.
 - Session prewarm (`--new` provisioning) has a 60-second deadline; a stalled prewarm fails with the stream error instead of hanging.
