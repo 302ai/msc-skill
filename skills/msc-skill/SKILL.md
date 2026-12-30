@@ -69,23 +69,24 @@ Exit 0 means `status` is `success` or `incomplete`. Exit 1 means `status` is `er
 
 ## Errors
 
-On exit 1, parse the JSON on stdout and branch on `nextStep`. Do not parse `message` prose.
+On exit 1, parse stdout JSON. Use `nextStep` for the action and `errCode` for the reason. Show `message` to the user rather than parsing it.
 
 | `nextStep` | Action |
 | --- | --- |
 | `relogin` | Run the login flow again. Do not copy credentials from an earlier version. |
-| `retry_later` | Wait, then retry. |
+| `retry_later` | Defer the request. `10602` means moderation is pending, not throttling. Report the pending review and stop rather than polling. |
 | `top_up_balance` | Report the balance shortfall and stop. |
-| `fix_input` | Correct the prompt or parameters, then retry. |
+| `fix_input` | Correct the input. For `10601` (moderation rejection), ask the user for a revised prompt or replacement attachment before resubmitting. |
 | `retry` | Retry only if the request was definitely not accepted. Otherwise inspect the session first. |
 | `upgrade_cli` | Follow "Required upgrade" below. |
-| `none` | Report `message` to the user. |
+| `none` or absent | Report the error and stop. |
 
 If stdout is empty and exit is 1, read stderr. For `fetch failed`, check proxy, DNS and TLS diagnostics. Never disable TLS verification.
 
 ### Replay rules
 
 - Retry generation only when it was known not to be accepted.
+- Wait at least `retryAfterSec` seconds when provided. The delay alone does not authorize replay.
 - If the error includes `sessionId`, reuse it with `--session <id>`. Never replay `--new`.
 - If acceptance is uncertain, or a stream was incomplete, inspect the existing session and artifacts before submitting again. Never replay a prompt blindly; that duplicates charges.
 
